@@ -1,12 +1,10 @@
-
 /* =========================================
-   RAGHU WORKS
+   RAGHU WORKS — PORTFOLIO V2
    Main JavaScript
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
-
-    // ---------- ELEMENTS ----------
+    /* ---------- ELEMENTS ---------- */
 
     const header = document.getElementById("header");
     const menuToggle = document.getElementById("menuToggle");
@@ -18,8 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const footerYear = document.getElementById("year");
 
-
-    // ---------- MOBILE NAVIGATION ----------
+    /* ---------- MOBILE NAVIGATION ---------- */
 
     function openMenu() {
         if (!menuToggle || !navLinks) return;
@@ -42,9 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (menuToggle && navLinks) {
-
         menuToggle.addEventListener("click", () => {
-
             const isOpen = menuToggle.classList.contains("is-open");
 
             if (isOpen) {
@@ -52,57 +47,41 @@ document.addEventListener("DOMContentLoaded", () => {
             } else {
                 openMenu();
             }
-
         });
 
-        // Close menu after selecting a navigation link.
-
+        // Close the menu after choosing a destination.
         navItems.forEach((link) => {
-
             link.addEventListener("click", closeMenu);
-
         });
 
-        // Close menu when clicking outside it.
-
+        // Close when clicking outside the menu.
         document.addEventListener("click", (event) => {
-
             const clickedMenu = navLinks.contains(event.target);
             const clickedButton = menuToggle.contains(event.target);
 
             if (!clickedMenu && !clickedButton) {
                 closeMenu();
             }
-
         });
 
-        // Close menu with Escape key.
-
+        // Close with Escape.
         document.addEventListener("keydown", (event) => {
-
             if (event.key === "Escape") {
                 closeMenu();
             }
-
         });
 
-        // Close menu when switching to desktop layout.
-
+        // Close when resizing back to desktop.
         window.addEventListener("resize", () => {
-
             if (window.innerWidth > 800) {
                 closeMenu();
             }
-
         });
-
     }
 
-
-    // ---------- HEADER SCROLL EFFECT ----------
+    /* ---------- HEADER SCROLL EFFECT ---------- */
 
     function updateHeader() {
-
         if (!header) return;
 
         if (window.scrollY > 30) {
@@ -110,93 +89,129 @@ document.addEventListener("DOMContentLoaded", () => {
         } else {
             header.classList.remove("scrolled");
         }
-
     }
 
     window.addEventListener("scroll", updateHeader, { passive: true });
-
     updateHeader();
 
-
-    // ---------- SCROLL REVEAL ANIMATION ----------
+    /* ---------- SCROLL REVEAL ---------- */
 
     const revealElements = document.querySelectorAll(
         ".hero-copy, .hero-art, " +
-        ".section-heading, " +
-        ".service-card, " +
-        ".project-card, " +
-        ".about-title, .about-copy, " +
-        ".process-item, " +
-        ".contact-intro, .contact-form"
+            ".stack-inner, " +
+            ".section-heading, " +
+            ".project-card, .work-cta, " +
+            ".service-card, " +
+            ".why-item, " +
+            ".process-item, " +
+            ".price-card, .pricing-note, " +
+            ".about-title, .about-copy, " +
+            ".faq-intro, .faq-item, " +
+            ".contact-intro, .contact-form"
     );
 
     if ("IntersectionObserver" in window) {
-
         const revealObserver = new IntersectionObserver(
             (entries, observer) => {
-
                 entries.forEach((entry) => {
-
                     if (entry.isIntersecting) {
-
                         entry.target.classList.add("visible");
-
                         observer.unobserve(entry.target);
-
                     }
-
                 });
-
             },
-            {
-                threshold: 0.12
-            }
+            { threshold: 0.12 }
         );
 
         revealElements.forEach((element) => {
-
             element.classList.add("reveal");
-
             revealObserver.observe(element);
-
         });
-
     } else {
-
         revealElements.forEach((element) => {
-
             element.classList.add("visible");
-
         });
-
     }
 
+    /* ---------- SCROLL SPY ---------- */
 
-    // ---------- FOOTER YEAR ----------
+    const sectionIds = ["work", "services", "pricing", "about", "contact"];
+    const navMap = new Map();
+
+    navItems.forEach((link) => {
+        const href = link.getAttribute("href");
+
+        if (href && href.startsWith("#")) {
+            navMap.set(href.slice(1), link);
+        }
+    });
+
+    if ("IntersectionObserver" in window) {
+        const spyObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+
+                    navMap.forEach((link) => link.classList.remove("is-active"));
+
+                    const activeLink = navMap.get(entry.target.id);
+
+                    if (activeLink) {
+                        activeLink.classList.add("is-active");
+                    }
+                });
+            },
+            { rootMargin: "-40% 0px -55% 0px", threshold: 0 }
+        );
+
+        sectionIds.forEach((id) => {
+            const section = document.getElementById(id);
+
+            if (section) {
+                spyObserver.observe(section);
+            }
+        });
+    }
+
+    /* ---------- FAQ (ONE OPEN AT A TIME) ---------- */
+
+    const faqItems = document.querySelectorAll(".faq-item");
+
+    faqItems.forEach((item) => {
+        item.addEventListener("toggle", () => {
+            if (!item.open) return;
+
+            faqItems.forEach((other) => {
+                if (other !== item) {
+                    other.open = false;
+                }
+            });
+        });
+    });
+
+    /* ---------- FOOTER YEAR ---------- */
 
     if (footerYear) {
-
         footerYear.textContent = new Date().getFullYear();
-
     }
 
-
-    // ---------- CONTACT FORM ----------
+    /* ---------- CONTACT FORM ---------- */
 
     if (contactForm) {
-
         contactForm.addEventListener("submit", async (event) => {
-
             event.preventDefault();
 
             // Check required fields.
-
             if (!contactForm.checkValidity()) {
-
                 contactForm.reportValidity();
-
                 return;
+            }
 
+            // Silently ignore submissions from spam bots.
+            const honeypot = contactForm.querySelector('[name="_gotcha"]');
+
+            if (honeypot && honeypot.value) {
+                return;
             }
 
             const submitButton = contactForm.querySelector(
@@ -207,89 +222,54 @@ document.addEventListener("DOMContentLoaded", () => {
                 ? submitButton.innerHTML
                 : "";
 
-            // Disable button while sending.
-
             if (submitButton) {
-
                 submitButton.disabled = true;
-
                 submitButton.textContent = "Sending...";
-
             }
 
             if (formMessage) {
-
                 formMessage.textContent = "";
-
             }
 
             try {
-
                 const response = await fetch(contactForm.action, {
-
                     method: "POST",
-
                     body: new FormData(contactForm),
-
                     headers: {
-                        Accept: "application/json"
-                    }
-
+                        Accept: "application/json",
+                    },
                 });
 
                 if (!response.ok) {
-
                     const result = await response.json().catch(() => null);
-
                     const errorText = result?.errors
                         ?.map((error) => error.message)
                         .join(", ");
 
                     throw new Error(
-                        errorText || "Unable to send your enquiry. Please try again."
+                        errorText ||
+                            "Unable to send your enquiry. Please try again."
                     );
-
                 }
 
-                // Success.
-
                 if (formMessage) {
-
                     formMessage.textContent =
-                        "Thank you! Your enquiry has been sent successfully.";
-
+                        "Thank you — your enquiry is on its way. I'll reply within one business day.";
                 }
 
                 contactForm.reset();
-
             } catch (error) {
-
-                // Error.
-
                 if (formMessage) {
-
                     formMessage.textContent =
                         error.message ||
                         "Something went wrong. Please try again.";
-
                 }
-
             } finally {
-
-                // Restore button.
-
                 if (submitButton) {
-
                     submitButton.disabled = false;
-
                     submitButton.innerHTML = originalButtonHTML;
-
                 }
-
             }
-
         });
-
     }
-
 });

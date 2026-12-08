@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found — Raghu Works</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+      .not-found-page {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      .not-found {
+        display: grid;
+        flex: 1;
+        padding: 160px 0 100px;
+        place-items: center;
+      }
+
+      .not-found h1 {
+        max-width: 760px;
+        margin-bottom: 24px;
+        font-size: clamp(3rem, 8vw, 6rem);
+        line-height: 1.05;
+        letter-spacing: -2px;
+      }
+
+      .not-found p:not(.eyebrow) {
+        max-width: 520px;
+        margin-bottom: 32px;
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.9;
+      }
+
+      .not-found .button {
+        width: fit-content;
+      }
+    </style>
+  </head>
+
+  <body class="not-found-page">
+    <header class="header">
+      <nav class="navbar container" aria-label="Main navigation">
+        <a href="/" class="logo" aria-label="Raghu Works home">
+          raghu<span>.</span>works
+        </a>
+
+        <a href="/" class="nav-cta">Back home <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main class="not-found">
+      <div class="container">
+        <p class="eyebrow">404 / PAGE NOT FOUND</p>
+
+        <h1>This page went <em>missing.</em></h1>
+
+        <p>
+          The link may be broken, or the page may have moved. Head back to the
+          homepage and pick up where you left off.
+        </p>
+
+        <a href="/" class="button button-primary">
+          Back to home <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </main>
+  </body>
+</html>

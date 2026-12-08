@@ -1,146 +1,77 @@
+# Raghu Works — Portfolio
 
-# Raghu Works — Independent Digital Studio
+**Websites & web apps for startups and SaaS founders.**
 
-**Design. Develop. Deliver.**
+This is the portfolio site for **Avinash Reddy**, the designer and developer behind **Raghu Works**. It presents services, live projects, pricing and a project enquiry form.
 
-Raghu Works is an independent freelance digital services business focused on website design, web development, and creative digital solutions.
+Live site: [raghu-works.vercel.app](https://raghu-works.vercel.app/)
 
-This repository contains the official Raghu Works website, which serves as a business portfolio, service catalogue, project showcase, and contact platform for potential clients.
+## What's inside
 
-## Overview
+- Editorial, responsive single-page portfolio
+- SaaS-focused positioning and service pages
+- Live project showcase with real screenshots
+- Pricing packages and FAQ
+- Working enquiry form (Formspree) with spam honeypot
+- Accessible mobile navigation, skip link and reduced-motion support
+- SEO basics: meta tags, Open Graph, Twitter card, canonical, sitemap, robots.txt, JSON-LD
+- Custom 404 page and brand favicon
 
-The purpose of this website is to:
-
-- Introduce Raghu Works and its services.
-- Showcase website development and digital design projects.
-- Demonstrate technical and creative capabilities through project examples.
-- Help potential clients understand available services.
-- Allow visitors to submit project enquiries.
-
-Raghu Works works with individuals, startups, and businesses that need websites and other digital solutions.
-
-## Services
-
-The services offered or planned under Raghu Works include:
-
-### Website Design and Development
-- Business websites
-- Personal portfolio websites
-- Landing pages
-- Responsive multi-page websites
-- Website redesign
-
-### E-commerce Solutions
-- Online shopping websites
-- Product catalogue websites
-- Shopping cart and checkout functionality
-- E-commerce website customization
-
-### Web Applications
-- Custom web applications
-- Database-driven applications
-- Admin dashboards
-- Business management tools
-
-### UI/UX and Digital Design
-- Website interface design
-- Wireframes and prototypes
-- Website layout design
-- Logo and graphic design
-
-### Website Management
-- Website maintenance
-- Content and layout updates
-- Bug fixing
-- Website performance improvements
-- SEO services
-
-### Digital Content Creation
-- Short-form video editing
-- Social media graphics
-- YouTube thumbnails
-- Promotional visual content
-
-Service availability depends on project requirements and technical scope.
-
-## Website Features
-
-- Responsive navigation bar
-- Hero section introducing Raghu Works
-- Services section
-- Project showcase section
-- About section
-- Work process section
-- Contact enquiry form interface
-- Mobile navigation menu
-- Responsive layouts for different screen sizes
-- Automatic copyright year
-- Interactive JavaScript functionality
-
-## Technologies Used
-
-The current Raghu Works website is built using:
-
-- HTML5
-- CSS3
-- JavaScript
-- Google Fonts
-
-Other technologies used in Raghu Works projects may include:
-
-- Python
-- MySQL
-- PostgreSQL
-- WordPress
-- Figma
-- Tailwind CSS
-
-These additional technologies are not necessarily part of the current website implementation.
-
-## Project Structure
+## Structure
 
 ```text
-01-Business-Website/
-│
-├── index.html
-├── style.css
-├── script.js
-├── README.md
-│
-└── images/
+raghu-works/
+├── index.html            Main portfolio page
+├── style.css             All site styles
+├── script.js             Navigation, reveals, FAQ, form handling
+├── 404.html              Custom not-found page
+├── robots.txt
+├── sitemap.xml
+├── assets/
+│   ├── favicon.svg
+│   ├── og-image.png      Social share image (1200×630)
+│   ├── og-source.html    Source used to generate the share image
+│   ├── brew-and-bloom.jpg
+│   └── aurea-interiors.jpg
+└── README.md
 ```
 
-## Running Locally
+## Run locally
 
-1. Clone or download the repository.
-2. Open the project folder in Visual Studio Code.
-3. Open the `index.html` file in a browser.
+No build step is required.
 
-Alternatively, install the Live Server extension in VS Code and use it to run the website locally.
+1. Clone the repository.
+2. Open `index.html` in a browser, or serve the folder:
+
+```bash
+npx serve .
+```
 
 ## Deployment
 
-The website is intended to be deployed using Vercel.
+The site is deployed on **Vercel** from the `main` branch. Pushing to `main` triggers a production deploy.
 
-Deployment status: Planned.
+To use a custom domain, add it in Vercel and update every absolute URL in `index.html` (canonical, Open Graph, JSON-LD), `robots.txt` and `sitemap.xml`.
 
-The production website URL will be added after successful deployment.
+## Content to review before launch
 
-## Current Limitations
+- **Pricing** — the packages in `index.html` are starting points; adjust the numbers to match your rates.
+- **Domain** — `raghu.works` is referenced in the copy and appears available. Update absolute URLs if the domain changes.
+- **Email / calendar** — add a direct email address and a booking link to the contact section when available.
+- **LinkedIn** — add the profile URL to the About section and JSON-LD `sameAs` array.
+- **Testimonials** — add real client quotes once available. Do not publish placeholder testimonials.
 
-- The contact form is currently a frontend demonstration.
-- Form submissions are not yet connected to an email service or backend.
-- Project demonstrations will be added as they are completed.
-- No client accounts or authentication system are currently included.
+## Tech
 
-## Project Type
-
-Personal freelance business website and digital services portfolio.
+- HTML5
+- CSS3 (custom properties, grid, responsive)
+- Vanilla JavaScript
+- Google Fonts (DM Sans, Playfair Display)
+- Formspree (contact form)
+- Vercel (hosting)
 
 ## Author
 
-Raghu Works
+**Avinash Reddy** — Raghu Works
 
-Independent Digital Studio
-
-**Design. Develop. Deliver.**
+[github.com/avinash-reddy-2005](https://github.com/avinash-reddy-2005)
